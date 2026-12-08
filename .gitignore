@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
+destroy.tfplan
+plan.txt
+plan.json
+crash.log
+# Local and secrets
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+.claude/settings.local.json
+# macOS
+.DS_Store

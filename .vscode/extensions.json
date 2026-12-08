@@ -1,0 +1,1 @@
+{ "recommendations": ["hashicorp.terraform", "bridgecrew.checkov", "googlecloudtools.cloudcode", "eamodio.gitlens", "anthropic.claude-code", "github.vscode-github-actions", "github.vscode-pull-request-github"] }
