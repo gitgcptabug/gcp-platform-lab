@@ -1,5 +1,5 @@
 resource "google_folder" "env" {
-  for_each            = toset(["common", "prod", "nonprod"])
+  for_each            = toset(["common", "dev", "test", "prod"])
   display_name        = "fldr-${each.key}"
   parent              = "organizations/${var.org_id}"
   deletion_protection = false # lab only; keep true at work
@@ -12,6 +12,9 @@ locals {
     "storage.uniformBucketLevelAccess",
     "compute.skipDefaultNetworkCreation",
     "compute.requireOsLogin",
+    "compute.requireShieldedVm",
+    # Stops default compute/App Engine SAs being auto-granted Editor
+    "iam.automaticIamGrantsForDefaultServiceAccounts",
   ]
 }
 
