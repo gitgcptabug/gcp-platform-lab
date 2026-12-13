@@ -7,6 +7,9 @@ terraform {
 }
 
 provider "google" {
-  billing_project       = var.seed_project
-  user_project_override = true
+  # Explicit, so an empty GOOGLE_IMPERSONATE_SERVICE_ACCOUNT can never
+  # silently fall back to the human's own credentials.
+  impersonate_service_account = "sa-terraform@${var.seed_project}.iam.gserviceaccount.com"
+  billing_project             = var.seed_project
+  user_project_override       = true
 }

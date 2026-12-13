@@ -3,6 +3,8 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
+# Per-environment config is code (no secrets: IDs come from TF_VAR_*)
+!**/envs/*.tfvars
 tfplan
 destroy.tfplan
 plan.txt
